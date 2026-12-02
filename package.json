@@ -1,7 +1,8 @@
 {
   "name": "antigravity_arabic",
+  "displayName": "antigravity arabic",
   "version": "1.0.0",
-  "description": "Antigravity Arabic (Adam Extension — إضافة آدم): تعريب واجهة Antigravity بالكامل وأوامر (/) وتلميحات التمرير بلا وميض، دعم العربية (RTL/BiDi) وحركة الأسهم، مترجم الإدخال الذكي (عربي ← إنجليزي) ومؤشر التوكنز، مستكشف التخصيصات الشامل (المهارات، القواعد، الوكلاء، خوادم MCP)، وتكبير النصوص — تطوير مؤسسة آدم التقنية (Adam Technology Organization)",
+  "description": "antigravity arabic (إضافة آدم / Adam Extension): تعريب واجهة Antigravity بالكامل وأوامر (/) وتلميحات التمرير بلا وميض، دعم العربية (RTL/BiDi) وحركة الأسهم، مترجم الإدخال الذكي (عربي ← إنجليزي) ومؤشر التوكنز، مستكشف التخصيصات الشامل (المهارات، القواعد، الوكلاء، خوادم MCP)، وتكبير النصوص — تطوير مؤسسة آدم التقنية (Adam Technology Organization)",
   "main": "install.js",
   "bin": {
     "antigravity_arabic": "install.js",
@@ -18,14 +19,14 @@
     "auto-sync": "node install.js --auto-sync"
   },
   "keywords": [
-    "antigravity_arabic",
-    "adam-extension",
+    "antigravity arabic",
+    "adam extension",
     "antigravity",
-    "google-antigravity",
-    "antigravity-ide",
-    "adam-technology-organization",
+    "google antigravity",
+    "antigravity ide",
+    "adam technology organization",
     "arabic",
-    "arabic-localization",
+    "arabic localization",
     "rtl",
     "bidi",
     "electron",

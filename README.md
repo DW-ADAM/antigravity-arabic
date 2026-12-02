@@ -4,9 +4,9 @@
 
 <br/>
 
-# antigravity_arabic — Antigravity Arabic (Adam Extension / إضافة آدم)
+# antigravity arabic — إضافة آدم (Adam Extension)
 ### الحزمة العربية الشاملة المتناغمة مع تصميم Antigravity للتعريب المسبق، دعم العربية (`RTL/BiDi`) وحركة الأسهم، مترجم الإدخال الذكي ومؤشر التوكنز، مستكشف التخصيصات الشامل، محركات الترجمة الاختيارية، والصمود التلقائي أمام التحديثات
-**Antigravity Arabic (Adam Extension / إضافة آدم) — Native-Styled Control Panel, Zero-Flash Offline Localization (`2,700+` Entries + Hover Pre-Localization), Coherent BiDi Thinking Translation, Lexical Arrow & Word-Jump Sync, Smart Arabic→English Composer + Token Estimator, Customizations Explorer (Skills • Rules • Agents • MCP), Security Hardening, and Update-Resilient Auto-Launcher**
+**antigravity arabic (إضافة آدم / Adam Extension) — Native-Styled Control Panel, Zero-Flash Offline Localization (`2,700+` Entries + Hover Pre-Localization), Coherent BiDi Thinking Translation, Lexical Arrow & Word-Jump Sync, Smart Arabic→English Composer + Token Estimator, Customizations Explorer (Skills • Rules • Agents • MCP), Security Hardening, and Update-Resilient Auto-Launcher**
 
 [![Developer](https://img.shields.io/badge/Developed%20By-%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%A2%D8%AF%D9%85%20%D8%A7%D9%84%D8%AA%D9%82%D9%86%D9%8A%D8%A9-374151.svg)]()
 [![Release](https://img.shields.io/badge/Release-1.0.0-10b981.svg)]()
@@ -24,7 +24,7 @@
 
 ## 🇸🇦 الدليل العربي الكامل
 
-طُوّرت **إضافة آدم — Antigravity Arabic (Adam Extension)** ضمن مشروع **`antigravity_arabic`** من قِبل **مؤسسة آدم التقنية (Adam Technology Organization)** لتندمج كجزء أصيل من بيئة **Google Antigravity Desktop** و**Antigravity IDE**، بنفس لغة التصميم والألوان والمتغيرات القياسية للتطبيق (`--background`, `--card`, `--border`, `--primary`, `agy-dialog`) دون ألوان دخيلة أو تعارض بصري.
+طُوّرت **إضافة آدم — antigravity arabic (Adam Extension)** من قِبل **مؤسسة آدم التقنية (Adam Technology Organization)** لتندمج كجزء أصيل من بيئة **Google Antigravity Desktop** و**Antigravity IDE**، بنفس لغة التصميم والألوان والمتغيرات القياسية للتطبيق (`--background`, `--card`, `--border`, `--primary`, `agy-dialog`) دون ألوان دخيلة أو تعارض بصري.
 
 ---
 
@@ -85,7 +85,7 @@ node install.js
 
 ## 🇬🇧 English Documentation
 
-**`antigravity_arabic` — Antigravity Arabic (Adam Extension / إضافة آدم)** is a native-styled Arabic localization and RTL/BiDi engineering package (`2,700+` UI, settings, tooltip & `/` command translations), coherent segment-aware bidirectional RTL & Lexical navigation engine (preventing word/token BiDi reversal and fixing both empty caret placement and `Ctrl+Arrow` word jumping), Smart Arabic→English prompt composer with live token estimator, unified Customizations Explorer (`Skills`, `Rules`, `Agents`, `Workflows`, and sanitized `MCP Servers`), and optional AI translation providers (`Google`, local `Ollama`, `Gemini API`, `OpenAI`-compatible) for **Google Antigravity Desktop** and **Antigravity IDE**, developed by **Adam Technology Organization (مؤسسة آدم التقنية)**.
+**antigravity arabic (إضافة آدم / Adam Extension)** is a native-styled Arabic localization and RTL/BiDi engineering package (`2,700+` UI, settings, tooltip & `/` command translations), coherent segment-aware bidirectional RTL & Lexical navigation engine (preventing word/token BiDi reversal and fixing both empty caret placement and `Ctrl+Arrow` word jumping), Smart Arabic→English prompt composer with live token estimator, unified Customizations Explorer (`Skills`, `Rules`, `Agents`, `Workflows`, and sanitized `MCP Servers`), and optional AI translation providers (`Google`, local `Ollama`, `Gemini API`, `OpenAI`-compatible) for **Google Antigravity Desktop** and **Antigravity IDE**, developed by **Adam Technology Organization (مؤسسة آدم التقنية)**.
 
 ### Highlights (v1.0.0)
 

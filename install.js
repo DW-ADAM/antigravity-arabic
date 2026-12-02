@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * ╔═════════════════════════════════════════════════════════════════════════╗
- * ║  antigravity_arabic — Antigravity Arabic (Adam Extension / إضافة آدم)  ║
+ * ║  antigravity arabic — إضافة آدم (Adam Extension)                        ║
  * ║  Adam Technology Organization — مؤسسة آدم التقنية                      ║
  * ╠═════════════════════════════════════════════════════════════════════════╣
  * ║  Supports: Windows • macOS • Linux (Desktop ASAR & IDE)                 ║
@@ -957,12 +957,70 @@ html:not([data-adam-tr-enabled="false"])[data-adam-per-thought="true"] [data-tes
   color: var(--muted-foreground, #9ca3af);
   min-width: 110px;
 }
+
+/* Strictly preserve native LTR split-pane, browser-hole & side-panel geometry (Chat left | Browser/Agent/Preview right) */
+html,
+body,
+#root,
+.agy-shell,
+.agy-inset-shell,
+.agy-sheet,
+.agy-sheet > *,
+[data-testid="sidebar-split"],
+[data-testid="sidebar-split"] > *,
+[data-testid="aux-pane-split"],
+[data-testid="aux-pane-split"] > *,
+[data-split-panes],
+[data-tiling-pane],
+[data-pane-id],
+[data-testid="tiling-splitter"],
+[data-split-root],
+[data-split-root] > *,
+[data-split-sash],
+[data-split-sized],
+[data-main-content-header],
+[data-main-content-body],
+[data-aux-pane-open],
+[data-side-panel-open],
+[data-side-panel-strip],
+[data-side-panel-body],
+.browser-hole-ancestor,
+.browser-hole-opaque,
+[data-browser-hole],
+[data-testid="builtin-browser-placeholder"],
+[data-testid="wcv-browser-proxy"],
+[data-testid="builtin-browser-overlay-host"],
+[data-testid="sidecar-iframe-slot"],
+[data-testid="mcp-app-frame-slot"],
+[data-testid="builtin-browser-pane"],
+[data-testid="builtin-browser-pane"] *,
+[data-testid="browser-pane"],
+[data-testid="browser-pane"] *,
+[data-testid="webview-browser-pane"],
+[data-testid="webview-browser-pane"] *,
+[data-testid="sidecar-iframe-slot"] *,
+[data-testid="mcp-app-frame-slot"] *,
+iframe,
+webview,
+.monaco-workbench > .monaco-grid-view,
+.monaco-split-view2,
+.part.sidebar,
+.part.editor,
+.part.auxiliarybar,
+.part.panel {
+  direction: ltr !important;
+}
+#adam-ext-backdrop,
+#adam-ext-modal,
+#adam-zoom-hud {
+  direction: rtl !important;
+}
 `;
 
 // ─── RTL CSS (Dynamically Toggleable via "إضافة آدم") ───────────────
 
 const RTL_CSS = `
-/* Adam Technology Organization — Antigravity Arabic (Adam Extension / Zero-Jitter BiDi) */
+/* Adam Technology Organization — antigravity arabic (إضافة آدم / Zero-Jitter BiDi) */
 
 /* Frame-0 Pure CSS Plaintext BiDi across chats, subagents, swarm cards, inputs, dialogs, slash menus, tooltips & skill files */
 [data-markdown-root] p,
@@ -1005,31 +1063,35 @@ const RTL_CSS = `
 [data-testid="menu-option-description"],
 [data-testid="hover-card-description"],
 [data-radix-popper-content-wrapper] .truncate,
-[role="dialog"] p,
-[role="dialog"] .text-muted-foreground,
-[role="dialog"] h1,
-[role="dialog"] h2,
-[role="dialog"] h3,
+[role="dialog"]:not(.agy-inset-shell > [role="dialog"]) p,
+[role="dialog"]:not(.agy-inset-shell > [role="dialog"]) .text-muted-foreground,
+[role="dialog"]:not(.agy-inset-shell > [role="dialog"]) h1,
+[role="dialog"]:not(.agy-inset-shell > [role="dialog"]) h2,
+[role="dialog"]:not(.agy-inset-shell > [role="dialog"]) h3,
+.agy-dialog p,
+.agy-dialog .text-muted-foreground,
 [role="tooltip"],
 .compact-tooltip,
-textarea:not(.monaco-editor *):not(.xterm *):not(.adam-en-textarea):not(.adam-en-preview),
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not([data-testid="browser-url-input"]):not(.monaco-editor *):not(.xterm *),
-[contenteditable="true"]:not(.monaco-editor *):not(.xterm *),
-[contenteditable="true"] p,
-[contenteditable="true"] li {
+textarea:not(.monaco-editor *):not(.xterm *):not(.adam-en-textarea):not(.adam-en-preview):not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *):not([data-testid="sidecar-iframe-slot"] *):not([data-testid="mcp-app-frame-slot"] *),
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):not([type="hidden"]):not([data-testid="browser-url-input"]):not(.monaco-editor *):not(.xterm *):not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *):not([data-testid="sidecar-iframe-slot"] *):not([data-testid="mcp-app-frame-slot"] *),
+[contenteditable="true"]:not(.monaco-editor *):not(.xterm *):not([data-lexical-editor="true"]):not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *),
+[contenteditable="true"]:not([data-testid="builtin-browser-pane"] *) p:not([data-adam-dir]),
+[contenteditable="true"]:not([data-testid="builtin-browser-pane"] *) li:not([data-adam-dir]) {
   unicode-bidi: plaintext !important;
   text-align: start !important;
 }
 
 /* Synchronized Direction for Lexical Empty Caret, Per-Paragraph Direction & Arrow Keys */
 [data-lexical-editor="true"][data-adam-dir="rtl"],
-[data-lexical-editor="true"] [data-adam-dir="rtl"] {
+[data-lexical-editor="true"] [data-adam-dir="rtl"],
+[data-lexical-editor="true"][contenteditable="true"] [data-adam-dir="rtl"] {
   direction: rtl !important;
   text-align: right !important;
   unicode-bidi: plaintext !important;
 }
 [data-lexical-editor="true"][data-adam-dir="ltr"],
-[data-lexical-editor="true"] [data-adam-dir="ltr"] {
+[data-lexical-editor="true"] [data-adam-dir="ltr"],
+[data-lexical-editor="true"][contenteditable="true"] [data-adam-dir="ltr"] {
   direction: ltr !important;
   text-align: left !important;
   unicode-bidi: plaintext !important;
@@ -1045,39 +1107,42 @@ textarea:not(.monaco-editor *):not(.xterm *):not(.adam-en-preview):placeholder-s
   unicode-bidi: isolate !important;
 }
 
-[dir="rtl"] {
+:is(p, li, h1, h2, h3, h4, h5, h6, blockquote, summary, details, td, th, dd, ul, ol, input, textarea, [role="paragraph"], .whitespace-pre-wrap, [data-adam-block-dir], [data-adam-ui-rtl]):not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *):not([data-testid="sidecar-iframe-slot"] *):not([data-testid="mcp-app-frame-slot"] *)[dir="rtl"] {
   direction: rtl !important;
   text-align: right !important;
 }
-[dir="rtl"] li {
+:is(p, li, h1, h2, h3, h4, h5, h6, blockquote, summary, details, td, th, dd, ul, ol, input, textarea, [role="paragraph"], .whitespace-pre-wrap, [data-adam-block-dir], [data-adam-ui-rtl])[dir="rtl"] li {
   text-align: right !important;
 }
-ul[dir="rtl"], ol[dir="rtl"] {
+ul[dir="rtl"]:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *),
+ol[dir="rtl"]:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *) {
   direction: rtl !important;
   padding-right: 1.5rem !important;
   padding-left: 0 !important;
   list-style-position: outside !important;
 }
-[dir="rtl"].text-left, [dir="rtl"] .text-left {
+[data-adam-block-dir="rtl"].text-left, [data-adam-block-dir="rtl"] .text-left,
+:is(p, li, span, div[data-adam-block-dir])[dir="rtl"].text-left {
   text-align: right !important;
 }
 .agy-user-bubble [dir="rtl"] {
   text-align: right !important;
 }
-[dir="ltr"] {
+:is(p, li, h1, h2, h3, h4, h5, h6, blockquote, summary, details, td, th, dd, ul, ol, input, textarea, [role="paragraph"], .whitespace-pre-wrap, [data-adam-block-dir])[dir="ltr"]:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *):not([data-testid="sidecar-iframe-slot"] *):not([data-testid="mcp-app-frame-slot"] *) {
   direction: ltr !important;
   text-align: left !important;
 }
-[dir="ltr"] li {
+:is(p, li, h1, h2, h3, h4, h5, h6, blockquote, summary, details, td, th, dd, ul, ol, input, textarea, [role="paragraph"], .whitespace-pre-wrap, [data-adam-block-dir])[dir="ltr"] li {
   text-align: left !important;
 }
-ul[dir="ltr"], ol[dir="ltr"] {
+ul[dir="ltr"]:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *),
+ol[dir="ltr"]:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *) {
   direction: ltr !important;
   padding-left: 1.5rem !important;
   padding-right: 0 !important;
   list-style-position: outside !important;
 }
-[dir="ltr"].text-right, [dir="ltr"] .text-right {
+[data-adam-block-dir="ltr"].text-right, [data-adam-block-dir="ltr"] .text-right {
   text-align: left !important;
 }
 td[dir="ltr"], th[dir="ltr"] {
@@ -1108,23 +1173,82 @@ p > code, li > code {
   text-align: left !important;
   unicode-bidi: isolate !important;
 }
-table {
+table:not([data-testid="builtin-browser-pane"] *):not([data-testid="browser-pane"] *):not([data-testid="webview-browser-pane"] *) {
   direction: ltr;
 }
 td[dir="rtl"], th[dir="rtl"] {
   text-align: right;
 }
+
+/* Re-assert structural layout, split-pane & browser-hole LTR lock above all RTL rules */
+html,
+body,
+#root,
+.agy-shell,
+.agy-inset-shell,
+.agy-sheet,
+.agy-sheet > *,
+[data-testid="sidebar-split"],
+[data-testid="sidebar-split"] > *,
+[data-testid="aux-pane-split"],
+[data-testid="aux-pane-split"] > *,
+[data-split-panes],
+[data-tiling-pane],
+[data-pane-id],
+[data-testid="tiling-splitter"],
+[data-split-root],
+[data-split-root] > *,
+[data-split-sash],
+[data-split-sized],
+[data-main-content-header],
+[data-main-content-body],
+[data-aux-pane-open],
+[data-side-panel-open],
+[data-side-panel-strip],
+[data-side-panel-body],
+.browser-hole-ancestor,
+.browser-hole-opaque,
+[data-browser-hole],
+[data-testid="builtin-browser-placeholder"],
+[data-testid="wcv-browser-proxy"],
+[data-testid="builtin-browser-overlay-host"],
+[data-testid="sidecar-iframe-slot"],
+[data-testid="mcp-app-frame-slot"],
+[data-testid="builtin-browser-pane"],
+[data-testid="builtin-browser-pane"] *,
+[data-testid="browser-pane"],
+[data-testid="browser-pane"] *,
+[data-testid="webview-browser-pane"],
+[data-testid="webview-browser-pane"] *,
+[data-testid="sidecar-iframe-slot"] *,
+[data-testid="mcp-app-frame-slot"] *,
+iframe,
+webview,
+.monaco-workbench > .monaco-grid-view,
+.monaco-split-view2,
+.part.sidebar,
+.part.editor,
+.part.auxiliarybar,
+.part.panel {
+  direction: ltr !important;
+}
 `;
 
 const RUNTIME_INJECTION_CODE = `
-// === Antigravity Arabic (Adam Extension) — Adam Technology Organization ===
+// === antigravity arabic (إضافة آدم) — Adam Technology Organization ===
 (function initAntigravityArabic() {
   if (typeof window === 'undefined' && typeof globalThis.window === 'undefined') return;
   const g = typeof window !== 'undefined' ? window : globalThis;
   const locHref = (g.location && typeof g.location.href === 'string') ? g.location.href : '';
-  if (locHref && !/^(?:app:|file:|vscode-file:|vscode-webview:|https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?(?:\\/|$))/i.test(locHref)) return;
-  if (g.__adamExtBuild === 'antigravity_arabic_v1' && g.__agyActiveObserver) return;
-  g.__adamExtBuild = 'antigravity_arabic_v1';
+  const isAntigravityOrigin = /^(?:app:|file:|vscode-file:|vscode-webview:)/i.test(locHref)
+    || (/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?(?:\\/|$)/i.test(locHref) && (
+      typeof electron_1 !== 'undefined'
+      || !!(g.electronNative || g.nativeStorage || g.__adamNativeBridge)
+      || (g.document && (g.document.title === 'Jetski Web' || !!g.document.querySelector('.agy-shell, [data-testid="agent-input-box"], [data-testid="conversation-view"], .monaco-workbench')))
+    ));
+  if (locHref && !isAntigravityOrigin) return;
+  if (g.__adamExtBuild === 'adam_ext_v2' && g.__agyActiveObserver) return;
+  g.__adamExtBuild = 'adam_ext_v2';
 
   // Expose safe read-only & encrypted provider bridge from preload into main world
   try {
@@ -1181,7 +1305,9 @@ const RUNTIME_INJECTION_CODE = `
 
   const ARABIC_RE = /[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]/;
   const BLOCK_TAGS = 'p,li,h1,h2,h3,h4,h5,h6,blockquote,summary,details,td,th,dd,[role="paragraph"],.whitespace-pre-wrap';
-  const SKIP_SELECTOR = 'pre, .monaco-editor, .xterm, .agy-inplace-tr-btn, .adam-ext-ui, svg, [contenteditable="true"], [contenteditable=""], [data-model-base], [data-model-label]';
+  const LAYOUT_CONTAINER_SELECTOR = 'html, body, #root, .agy-shell, .agy-inset-shell, .agy-sheet, [data-split-panes], [data-tiling-pane], [data-pane-id], [data-testid="tiling-splitter"], [data-split-root], [data-split-sash], [data-split-sized], [data-main-content-header], [data-main-content-body], [data-aux-pane-open], [data-side-panel-open], [data-side-panel-strip], [data-side-panel-body], .browser-hole-ancestor, .browser-hole-opaque, [data-browser-hole], [data-testid="builtin-browser-placeholder"], [data-testid="wcv-browser-proxy"], [data-testid="builtin-browser-overlay-host"], .monaco-workbench, .monaco-split-view2, .part.sidebar, .part.editor, .part.auxiliarybar, .part.panel';
+  const BROWSER_SANDBOX_SELECTOR = '[data-testid="builtin-browser-pane"], [data-testid="browser-pane"], [data-testid="webview-browser-pane"], [data-testid="builtin-browser-placeholder"], [data-testid="wcv-browser-proxy"], [data-testid="builtin-browser-overlay-host"], [data-testid="sidecar-iframe-slot"], [data-testid="mcp-app-frame-slot"], [data-browser-hole], webview, iframe';
+  const SKIP_SELECTOR = 'pre, .monaco-editor, .xterm, .agy-inplace-tr-btn, .adam-ext-ui, svg, [contenteditable="true"], [contenteditable=""], [data-model-base], [data-model-label], [data-testid="builtin-browser-pane"], [data-testid="browser-pane"], [data-testid="webview-browser-pane"], [data-testid="sidecar-iframe-slot"], [data-testid="mcp-app-frame-slot"], [data-browser-hole], webview, iframe';
   const PREFS_KEY = 'antigravity_arabic_prefs';
   const CACHE_KEY = 'adam_tr_cache_v1';
   const MAX_PERSISTED_CACHE = 2000;
@@ -1400,7 +1526,12 @@ const RUNTIME_INJECTION_CODE = `
       if (!doc) return;
       const head = doc.head || doc.documentElement;
 
-      const coreId = 'antigravity_arabic_core_styles';
+      const legacyCore = doc.getElementById('antigravity_arabic_core_styles');
+      if (legacyCore) legacyCore.remove();
+      const legacyRtl = doc.getElementById('antigravity_arabic_rtl_styles');
+      if (legacyRtl) legacyRtl.remove();
+
+      const coreId = 'adam_ext_core_styles';
       let coreEl = doc.getElementById(coreId);
       if (!coreEl) {
         coreEl = doc.createElement('style');
@@ -1409,7 +1540,7 @@ const RUNTIME_INJECTION_CODE = `
       }
       if (coreEl.textContent !== CORE_CSS) coreEl.textContent = CORE_CSS;
 
-      const rtlId = 'antigravity_arabic_rtl_styles';
+      const rtlId = 'adam_ext_rtl_styles';
       let rtlEl = doc.getElementById(rtlId);
       if (!rtlEl) {
         rtlEl = doc.createElement('style');
@@ -1421,6 +1552,38 @@ const RUNTIME_INJECTION_CODE = `
 
       applyChatZoom();
       applyPrefsAttributes();
+      sanitizeProtectedLayouts(doc);
+    } catch (e) {}
+  }
+
+  function isProtectedLayoutOrBrowser(el) {
+    if (!el || el.nodeType !== 1) return false;
+    if (el.matches && el.matches(LAYOUT_CONTAINER_SELECTOR)) return true;
+    if (el.parentElement && el.parentElement.matches && el.parentElement.matches('[data-split-root]')) return true;
+    if (el.closest && el.closest(BROWSER_SANDBOX_SELECTOR)) return true;
+    return false;
+  }
+
+  function sanitizeProtectedLayouts(doc) {
+    try {
+      if (!doc) return;
+      const nodes = [];
+      if (doc.documentElement) nodes.push(doc.documentElement);
+      if (doc.body) nodes.push(doc.body);
+      if (doc.querySelectorAll) {
+        doc.querySelectorAll(LAYOUT_CONTAINER_SELECTOR + ', [data-split-root] > *, ' + BROWSER_SANDBOX_SELECTOR).forEach(el => nodes.push(el));
+      }
+      for (const el of nodes) {
+        if (!el || el.nodeType !== 1) continue;
+        if (el.getAttribute && el.getAttribute('dir') === 'rtl') el.removeAttribute('dir');
+        if (el.hasAttribute && el.hasAttribute('data-adam-dir')) el.removeAttribute('data-adam-dir');
+        if (el.hasAttribute && el.hasAttribute('data-adam-block-dir')) el.removeAttribute('data-adam-block-dir');
+        if (el.style && el.style.direction === 'rtl') {
+          el.style.direction = '';
+          if (el.style.textAlign === 'right') el.style.textAlign = '';
+        }
+        if (el.classList && el.classList.contains('adam-tr-host')) el.classList.remove('adam-tr-host');
+      }
     } catch (e) {}
   }
 
@@ -1520,30 +1683,35 @@ const RUNTIME_INJECTION_CODE = `
     if (!el || !el.tagName) return;
     const tag = el.tagName;
     if (tag === 'PRE' || tag === 'CODE' || tag === 'STYLE' || tag === 'SCRIPT' || tag === 'SVG') return;
+    if (isProtectedLayoutOrBrowser(el)) return;
     if (el.isContentEditable || (el.closest && el.closest(SKIP_SELECTOR))) return;
 
     const dir = detectStrongDirection(el.textContent, { stripLeadingTokens: true });
     const curDir = el.getAttribute('dir');
     if (dir === 'rtl') {
-      if (curDir !== 'rtl' || el.style.direction !== 'rtl') {
+      if (curDir !== 'rtl' || el.style.direction !== 'rtl' || el.getAttribute('data-adam-block-dir') !== 'rtl') {
         el.setAttribute('dir', 'rtl');
+        el.setAttribute('data-adam-block-dir', 'rtl');
         el.style.direction = 'rtl';
         el.style.textAlign = 'right';
       }
     } else if (dir === 'ltr') {
-      if (curDir !== 'ltr' || el.style.direction !== 'ltr') {
+      if (curDir !== 'ltr' || el.style.direction !== 'ltr' || el.getAttribute('data-adam-block-dir') !== 'ltr') {
         el.setAttribute('dir', 'ltr');
+        el.setAttribute('data-adam-block-dir', 'ltr');
         el.style.direction = 'ltr';
         el.style.textAlign = 'left';
       }
-    } else if (curDir) {
+    } else if (curDir || el.hasAttribute('data-adam-block-dir')) {
       el.removeAttribute('dir');
+      el.removeAttribute('data-adam-block-dir');
       el.style.direction = '';
       el.style.textAlign = '';
     }
 
     el.querySelectorAll('span[dir], span[style*="direction"], b[dir], strong[dir], em[dir], i[dir], a[dir]').forEach(child => {
       if (child.classList && (child.classList.contains('agy-inplace-tr-btn') || child.closest('.adam-ext-ui'))) return;
+      if (isProtectedLayoutOrBrowser(child)) return;
       if (child.hasAttribute('dir')) child.removeAttribute('dir');
       if (child.style.direction) child.style.direction = '';
       if (child.style.textAlign) child.style.textAlign = '';
@@ -1552,7 +1720,8 @@ const RUNTIME_INJECTION_CODE = `
 
   function fixInputField(el) {
     if (!currentPrefs.rtlEnabled || !el || !el.tagName) return;
-    if (el.isContentEditable || (el.closest && el.closest('pre, .monaco-editor, .xterm, .adam-ext-ui'))) return;
+    if (isProtectedLayoutOrBrowser(el)) return;
+    if (el.isContentEditable || (el.closest && el.closest(SKIP_SELECTOR))) return;
     if (el.getAttribute('data-testid') === 'browser-url-input') return;
     const type = (el.getAttribute('type') || '').toLowerCase();
     if (el.tagName === 'INPUT' && /^(checkbox|radio|range|color|file|hidden|number)$/.test(type)) return;
@@ -1563,22 +1732,26 @@ const RUNTIME_INJECTION_CODE = `
       if (dir === 'rtl') {
         if (el.getAttribute('dir') !== 'rtl' || el.style.direction !== 'rtl') {
           el.setAttribute('dir', 'rtl');
+          el.setAttribute('data-adam-block-dir', 'rtl');
           el.style.direction = 'rtl';
           el.style.textAlign = 'right';
         }
       } else if (dir === 'ltr') {
         if (el.getAttribute('dir') !== 'ltr' || el.style.direction !== 'ltr') {
           el.setAttribute('dir', 'ltr');
+          el.setAttribute('data-adam-block-dir', 'ltr');
           el.style.direction = 'ltr';
           el.style.textAlign = 'left';
         }
       }
     } else if (ARABIC_RE.test(el.getAttribute('placeholder') || '')) {
       el.setAttribute('dir', 'rtl');
+      el.setAttribute('data-adam-block-dir', 'rtl');
       el.style.direction = 'rtl';
       el.style.textAlign = 'right';
     } else if (el.getAttribute('dir') === 'rtl' || el.getAttribute('dir') === 'ltr') {
       el.removeAttribute('dir');
+      el.removeAttribute('data-adam-block-dir');
       el.style.direction = '';
       el.style.textAlign = '';
     }
@@ -1586,6 +1759,7 @@ const RUNTIME_INJECTION_CODE = `
 
   function fixSingleList(list) {
     if (!currentPrefs.rtlEnabled) return;
+    if (isProtectedLayoutOrBrowser(list)) return;
     if (!list || list.isContentEditable || (list.closest && list.closest(SKIP_SELECTOR))) return;
     const items = list.querySelectorAll(':scope > li');
     if (items.length === 0) return;
@@ -1600,29 +1774,36 @@ const RUNTIME_INJECTION_CODE = `
     if (rtlCount > items.length / 2) {
       if (curDir !== 'rtl') {
         list.setAttribute('dir', 'rtl');
+        list.setAttribute('data-adam-block-dir', 'rtl');
         list.style.direction = 'rtl';
       }
     } else if (ltrCount > 0) {
       if (curDir !== 'ltr') {
         list.setAttribute('dir', 'ltr');
+        list.setAttribute('data-adam-block-dir', 'ltr');
         list.style.direction = 'ltr';
       }
     } else if (curDir) {
       list.removeAttribute('dir');
+      list.removeAttribute('data-adam-block-dir');
       list.style.direction = '';
     }
   }
 
   function fixSingleSidebarItem(el) {
     if (!currentPrefs.rtlEnabled) return;
-    if (!el || (el.closest && el.closest(BLOCK_TAGS + ', .adam-ext-ui'))) return;
+    if (!el || isProtectedLayoutOrBrowser(el)) return;
+    if (el.closest && el.closest(BLOCK_TAGS + ', .adam-ext-ui')) return;
+    if (!el.closest || !el.closest('[data-testid="conversation-list-sidebar"], .monaco-list-row')) return;
     const dir = detectStrongDirection(el.textContent, { stripLeadingTokens: false });
     if (dir === 'rtl' && el.getAttribute('dir') !== 'rtl') {
       el.setAttribute('dir', 'rtl');
+      el.setAttribute('data-adam-block-dir', 'rtl');
       el.style.direction = 'rtl';
       el.style.textAlign = 'right';
     } else if (dir !== 'rtl' && el.getAttribute('dir') === 'rtl') {
       el.removeAttribute('dir');
+      el.removeAttribute('data-adam-block-dir');
       el.style.direction = '';
       el.style.textAlign = '';
     }
@@ -1830,10 +2011,23 @@ const RUNTIME_INJECTION_CODE = `
       }
     }
     el.setAttribute('data-adam-composite-owned', '1');
-    if (rtlWanted && currentPrefs.rtlEnabled && el.getAttribute('dir') !== 'rtl') {
+    if (rtlWanted && currentPrefs.rtlEnabled && !isProtectedLayoutOrBrowser(el) && el.getAttribute('dir') !== 'rtl') {
       el.setAttribute('dir', 'rtl');
+      el.setAttribute('data-adam-ui-rtl', '1');
       el.style.textAlign = 'right';
     }
+  }
+
+  function canApplyUiRtlToNode(pe) {
+    if (!pe || isProtectedLayoutOrBrowser(pe)) return false;
+    if (pe.closest && pe.closest('.agy-inset-shell > [role="dialog"]')) return false;
+    if (pe.children && pe.children.length > 0) {
+      try {
+        const disp = (g.getComputedStyle && g.getComputedStyle(pe).display) || '';
+        if (/flex|grid/i.test(disp)) return false;
+      } catch (e) {}
+    }
+    return true;
   }
 
   function scheduleDialogFallbackTranslate(immediate) {
@@ -1864,9 +2058,10 @@ const RUNTIME_INJECTION_CODE = `
             if (!origUiText.has(it.tn)) origUiText.set(it.tn, it.tn.nodeValue);
             it.tn.nodeValue = nextStr;
             const pe = it.tn.parentElement;
-            if (currentPrefs.rtlEnabled && it.trimmed.length > 12 && pe && pe.closest && pe.closest('[role="dialog"], [role="tooltip"], .compact-tooltip, .col-span-2, [data-mention-menu]')) {
+            if (currentPrefs.rtlEnabled && it.trimmed.length > 12 && canApplyUiRtlToNode(pe) && pe.closest && pe.closest('[role="dialog"], [role="tooltip"], .compact-tooltip, .col-span-2, [data-mention-menu]')) {
               if (pe.getAttribute('dir') !== 'rtl') {
                 pe.setAttribute('dir', 'rtl');
+                pe.setAttribute('data-adam-ui-rtl', '1');
                 pe.style.textAlign = 'right';
               }
             }
@@ -1885,7 +2080,7 @@ const RUNTIME_INJECTION_CODE = `
   function localizeUIElementsWithDict(root) {
     if (!currentPrefs.localizeUI || !root || root.nodeType !== 1) return;
     const doc = g.document;
-    if (root.closest && root.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .adam-ext-ui')) return;
+    if (root.closest && root.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .adam-ext-ui, ' + BROWSER_SANDBOX_SELECTOR)) return;
 
     // 0. Coherent whole-string translation for split-span slash/hover descriptions
     const compositeSel = '[data-testid="menu-option-description"], [data-testid="hover-card-description"], [data-testid="menu-option-trailing-label"], [data-testid="menu-section-header"]';
@@ -1959,7 +2154,7 @@ const RUNTIME_INJECTION_CODE = `
       root.querySelectorAll('[placeholder], [aria-label], [title]').forEach(el => attrEls.push(el));
     }
     attrEls.forEach(el => {
-      if (el.closest && el.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .agy-inplace-tr-btn, .adam-ext-ui')) return;
+      if (el.closest && el.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .agy-inplace-tr-btn, .adam-ext-ui, ' + BROWSER_SANDBOX_SELECTOR)) return;
       ['placeholder', 'aria-label', 'title'].forEach(attr => {
         const val = el.getAttribute(attr);
         if (!val || ARABIC_RE.test(val)) return;
@@ -1983,7 +2178,7 @@ const RUNTIME_INJECTION_CODE = `
         if (!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         const p = n.parentElement;
         if (!p) return NodeFilter.FILTER_REJECT;
-        if (p.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], [data-adam-composite-owned="1"], [data-testid="user-message-content"], pre, code, kbd, samp, .monaco-editor, .xterm, .font-mono, [contenteditable], svg, style, script, .agy-inplace-tr-btn, .adam-ext-ui')) {
+        if (p.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], [data-adam-composite-owned="1"], [data-testid="user-message-content"], pre, code, kbd, samp, .monaco-editor, .xterm, .font-mono, [contenteditable], svg, style, script, .agy-inplace-tr-btn, .adam-ext-ui, ' + BROWSER_SANDBOX_SELECTOR)) {
           return NodeFilter.FILTER_REJECT;
         }
         if (isProtectedModelNode(p)) return NodeFilter.FILTER_REJECT;
@@ -2017,9 +2212,10 @@ const RUNTIME_INJECTION_CODE = `
     edits.forEach(item => {
       setSafeUiTextNode(item.tn, item.nextVal);
       const pe = item.tn.parentElement;
-      if (currentPrefs.rtlEnabled && item.isLongDesc && pe && pe.closest && pe.closest('[role="dialog"], [role="tooltip"], .compact-tooltip, .col-span-2, [data-mention-menu]')) {
+      if (currentPrefs.rtlEnabled && item.isLongDesc && canApplyUiRtlToNode(pe) && pe.closest && pe.closest('[role="dialog"], [role="tooltip"], .compact-tooltip, .col-span-2, [data-mention-menu]')) {
         if (pe.getAttribute('dir') !== 'rtl') {
           pe.setAttribute('dir', 'rtl');
+          pe.setAttribute('data-adam-ui-rtl', '1');
           pe.style.textAlign = 'right';
         }
       }
@@ -2058,11 +2254,16 @@ const RUNTIME_INJECTION_CODE = `
   function revertRtlLayout() {
     const doc = g.document;
     if (!doc || !doc.body) return;
-    doc.querySelectorAll('[dir="rtl"], [dir="ltr"]').forEach(el => {
+    doc.querySelectorAll('[data-adam-block-dir], [data-adam-ui-rtl], [dir="rtl"], [dir="ltr"]').forEach(el => {
       if (el.closest && el.closest('.adam-ext-ui')) return;
-      el.removeAttribute('dir');
-      el.style.direction = '';
-      el.style.textAlign = '';
+      if (el.closest && el.closest(BROWSER_SANDBOX_SELECTOR)) return;
+      if (el.hasAttribute('data-adam-block-dir') || el.hasAttribute('data-adam-ui-rtl') || !isProtectedLayoutOrBrowser(el)) {
+        el.removeAttribute('dir');
+        el.removeAttribute('data-adam-block-dir');
+        el.removeAttribute('data-adam-ui-rtl');
+        el.style.direction = '';
+        el.style.textAlign = '';
+      }
     });
     doc.querySelectorAll('[data-adam-dir]').forEach(el => {
       if (el.closest && el.closest('.adam-ext-ui')) return;
@@ -2072,6 +2273,7 @@ const RUNTIME_INJECTION_CODE = `
       if (el.closest && el.closest('.adam-ext-ui')) return;
       el.removeAttribute('data-adam-empty');
     });
+    sanitizeProtectedLayouts(doc);
     if (g.__agyActiveObserver) g.__agyActiveObserver.takeRecords();
   }
 
@@ -2299,6 +2501,7 @@ const RUNTIME_INJECTION_CODE = `
     let cur = el;
     const body = g.document && g.document.body;
     while (cur && cur !== body) {
+      if (isProtectedLayoutOrBrowser(cur)) return null;
       if (cur.nodeType === 1 && cur.querySelector && cur.querySelector(':scope > [data-testid="thinking-collapsible-trigger"]')) {
         return cur;
       }
@@ -2311,6 +2514,7 @@ const RUNTIME_INJECTION_CODE = `
     let cur = el;
     const body = g.document && g.document.body;
     while (cur && cur !== body) {
+      if (isProtectedLayoutOrBrowser(cur)) return null;
       if (cur.nodeType === 1 && cur.querySelector) {
         const wf = cur.querySelector('[data-testid="worked-for-collapsible"]');
         if (wf && wf.closest('.relative') === cur) return cur;
@@ -2828,8 +3032,8 @@ const RUNTIME_INJECTION_CODE = `
 
     const doc = g.document;
     for (const btn of btns) {
-      const container = findWorkedContainer(btn) || btn.parentElement;
-      if (!container || container.querySelector(':scope > .agy-master-tr-btn')) continue;
+      const container = findWorkedContainer(btn) || (!isProtectedLayoutOrBrowser(btn.parentElement) ? btn.parentElement : null);
+      if (!container || isProtectedLayoutOrBrowser(container) || container.querySelector(':scope > .agy-master-tr-btn')) continue;
       container.classList.add('adam-tr-host');
 
       const trBtn = doc.createElement('span');
@@ -2863,8 +3067,8 @@ const RUNTIME_INJECTION_CODE = `
 
     const doc = g.document;
     for (const trigger of triggers) {
-      const thContainer = findThinkingContainer(trigger) || trigger.parentElement;
-      if (!thContainer || thContainer.querySelector(':scope > .agy-thought-tr-btn')) continue;
+      const thContainer = findThinkingContainer(trigger) || (!isProtectedLayoutOrBrowser(trigger.parentElement) ? trigger.parentElement : null);
+      if (!thContainer || isProtectedLayoutOrBrowser(thContainer) || thContainer.querySelector(':scope > .agy-thought-tr-btn')) continue;
       thContainer.classList.add('adam-tr-host');
 
       const thBtn = doc.createElement('span');
@@ -2898,7 +3102,8 @@ const RUNTIME_INJECTION_CODE = `
     const doc = g.document;
     for (const msgEl of candidates) {
       if (!msgEl || !msgEl.parentElement) continue;
-      if (msgEl.closest('.adam-ext-ui, pre, code, .monaco-editor, [contenteditable]')) continue;
+      if (isProtectedLayoutOrBrowser(msgEl) || isProtectedLayoutOrBrowser(msgEl.parentElement)) continue;
+      if (msgEl.closest('.adam-ext-ui, pre, code, .monaco-editor, [contenteditable], ' + BROWSER_SANDBOX_SELECTOR)) continue;
       if (msgEl.matches('[data-markdown-root]') && findThinkingContainer(msgEl)) continue;
       if (msgEl.matches('[data-markdown-root]') && msgEl.closest('[data-testid="user-message-content"]')) continue;
       // File viewer ([data-print-root]) gets one unified file translation button covering frontmatter + all markdown chunks
@@ -3593,7 +3798,7 @@ const RUNTIME_INJECTION_CODE = `
           logoHdrHtml +
           '<div>' +
             '<h2 class="adam-modal-title">إضافة آدم للتعريب والترجمة</h2>' +
-            '<p class="adam-modal-sub">مؤسسة آدم التقنية • Antigravity Arabic (Adam Extension)</p>' +
+            '<p class="adam-modal-sub">مؤسسة آدم التقنية • antigravity arabic (Adam Extension)</p>' +
           '</div>' +
         '</div>' +
         '<button type="button" class="adam-modal-close" aria-label="إغلاق">✕</button>' +
@@ -4418,6 +4623,7 @@ const RUNTIME_INJECTION_CODE = `
 
   function processSubtree(root) {
     if (!root || root.nodeType !== 1) return;
+    if (root.closest && root.closest(BROWSER_SANDBOX_SELECTOR)) return;
     fixWindowsLinksInRoot(root);
     if (root.isContentEditable || (root.closest && root.closest(SKIP_SELECTOR))) {
       syncLexicalCursorDirection(root);
@@ -4425,10 +4631,13 @@ const RUNTIME_INJECTION_CODE = `
     }
 
     if (currentPrefs.rtlEnabled) {
-      if (root.matches && root.matches(BLOCK_TAGS)) fixBlockElement(root);
-      if (root.matches && (root.matches('input') || root.matches('textarea'))) fixInputField(root);
-      if (root.matches && (root.matches('ul') || root.matches('ol'))) fixSingleList(root);
-      if (root.matches && root.matches('span.truncate.w-full, div.truncate.w-full')) fixSingleSidebarItem(root);
+      sanitizeProtectedLayouts(root.ownerDocument || g.document);
+      if (!isProtectedLayoutOrBrowser(root)) {
+        if (root.matches && root.matches(BLOCK_TAGS)) fixBlockElement(root);
+        if (root.matches && (root.matches('input') || root.matches('textarea'))) fixInputField(root);
+        if (root.matches && (root.matches('ul') || root.matches('ol'))) fixSingleList(root);
+        if (root.matches && root.matches('span.truncate.w-full, div.truncate.w-full')) fixSingleSidebarItem(root);
+      }
 
       if (root.querySelectorAll) {
         root.querySelectorAll(BLOCK_TAGS).forEach(fixBlockElement);
@@ -4609,7 +4818,7 @@ const RUNTIME_INJECTION_CODE = `
       if (!currentPrefs.localizeUI) return;
       const raw = e && e.target;
       const target = raw && raw.nodeType === 1 ? raw : (raw && raw.parentElement);
-      if (!target || (target.closest && target.closest('.adam-ext-ui, .monaco-editor, .xterm'))) return;
+      if (!target || (target.closest && target.closest('.adam-ext-ui, .monaco-editor, .xterm, ' + BROWSER_SANDBOX_SELECTOR))) return;
       const tipEl = target.closest ? target.closest('[title], [aria-label]') : null;
       if (!tipEl) return;
       ['title', 'aria-label'].forEach(attr => {
@@ -4719,7 +4928,7 @@ const RUNTIME_INJECTION_CODE = `
             }
           } else if (m.type === 'attributes' && currentPrefs.localizeUI && m.target && m.target.nodeType === 1) {
             const el = m.target;
-            if (!(el.closest && el.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .agy-inplace-tr-btn, .adam-ext-ui'))) {
+            if (!(el.closest && el.closest('[data-markdown-root], [data-print-root], [data-testid="markdown-frontmatter"], pre, code, .monaco-editor, .xterm, [contenteditable], .agy-inplace-tr-btn, .adam-ext-ui, ' + BROWSER_SANDBOX_SELECTOR))) {
               localizeUIElementsWithDict(el);
             }
           }
@@ -4868,7 +5077,7 @@ const MAIN_WORLD_URI_FIX_CODE = String.raw`
 function buildBootstrapCode() {
   const lines = [
     '/*',
-    ' * antigravity_arabic — Antigravity Arabic (Adam Extension / إضافة آدم)',
+    ' * antigravity arabic — إضافة آدم (Adam Extension)',
     ' * Adam Technology Organization — مؤسسة آدم التقنية',
     ' * Auto-generated bootstrap. Re-run install.js to update.',
     ' */',
@@ -4880,10 +5089,14 @@ function buildBootstrapCode() {
     '',
     "app.on('web-contents-created', (_event, webContents) => {",
     "  webContents.on('dom-ready', () => {",
-    '    webContents.insertCSS(CORE_CSS).catch(() => {});',
-    '    webContents.executeJavaScript(MAIN_WORLD_URI_FIX).catch(() => {});',
-    '    webContents.executeJavaScript(CONTENT_SCRIPT).catch(() => {});',
-    '  });',
+    "    try {",
+    "      const url = typeof webContents.getURL === 'function' ? webContents.getURL() : '';",
+    "      if (!/^(?:app:|file:|vscode-file:|vscode-webview:)/i.test(url)) return;",
+    "      webContents.insertCSS(CORE_CSS).catch(() => {});",
+    "      webContents.executeJavaScript(MAIN_WORLD_URI_FIX).catch(() => {});",
+    "      webContents.executeJavaScript(CONTENT_SCRIPT).catch(() => {});",
+    "    } catch (e) {}",
+    "  });",
     '});',
     '',
     "await import('./main.orig.js');",
@@ -5559,7 +5772,8 @@ function buildMenuArabizerBlock() {
         try {
           const p = pathMod.join(__dirname, 'preload.js');
           const txt = fsMod.readFileSync(p, 'utf8');
-          const idx = txt.indexOf('// === Antigravity Arabic');
+          let idx = txt.indexOf('// === antigravity arabic');
+          if (idx < 0) idx = txt.indexOf('// === Antigravity Arabic');
           if (idx >= 0) cachedRuntime = txt.slice(idx);
         } catch (e) {}
         return cachedRuntime;
@@ -5568,7 +5782,7 @@ function buildMenuArabizerBlock() {
         wc.on('dom-ready', () => {
           try {
             const url = typeof wc.getURL === 'function' ? wc.getURL() : '';
-            if (/^(?:app:|file:|https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?\\/)/i.test(url)) {
+            if (/^(?:app:|file:)/i.test(url) || (/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?\\//i.test(url) && !/(?:\\/ui\\.html|sidecar|mcp-app|browser)/i.test(url) && /(?:jetski|swarm)/i.test(url))) {
               wc.executeJavaScript(MAIN_WORLD_URI_FIX).catch(() => {});
             }
           } catch (e) {}
@@ -5578,7 +5792,7 @@ function buildMenuArabizerBlock() {
             if (isMainFrame) return;
             const frame = electron_1.webFrameMain && electron_1.webFrameMain.fromId(frameProcessId, frameRoutingId);
             if (!frame || !frame.url) return;
-            if (/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?\\//i.test(frame.url) && /(?:swarm|sidecar|jetski|agent)/i.test(frame.url)) {
+            if (/^https?:\\/\\/(?:127\\.0\\.0\\.1|localhost)(?::\\d+)?\\//i.test(frame.url) && !/(?:\\/ui\\.html|sidecar|mcp-app|browser)/i.test(frame.url) && /(?:swarm|jetski)/i.test(frame.url)) {
               frame.executeJavaScript(MAIN_WORLD_URI_FIX).catch(() => {});
               const script = getRuntime();
               if (script) frame.executeJavaScript(script).catch(() => {});
@@ -5595,7 +5809,8 @@ function buildMenuArabizerBlock() {
 function isAsarPatched(asarPath) {
   try {
     if (!fs.existsSync(asarPath)) return false;
-    return fs.readFileSync(asarPath).includes('antigravity_arabic_v1');
+    const buf = fs.readFileSync(asarPath);
+    return buf.includes('adam_ext_v2') || buf.includes('antigravity_arabic_v1');
   } catch (e) {
     return false;
   }
@@ -5603,7 +5818,9 @@ function isAsarPatched(asarPath) {
 
 function isIdePatched(mainJs) {
   try {
-    return fs.existsSync(mainJs) && fs.readFileSync(mainJs, 'utf-8').includes('antigravity_arabic');
+    if (!fs.existsSync(mainJs)) return false;
+    const txt = fs.readFileSync(mainJs, 'utf-8');
+    return txt.includes('antigravity arabic') || txt.includes('antigravity_arabic');
   } catch (e) {
     return false;
   }
@@ -5686,13 +5903,18 @@ async function installAsar(target) {
   const preloadPath = path.join(tempExtract, 'dist', 'preload.js');
   if (fs.existsSync(preloadPath)) {
     let content = fs.readFileSync(preloadPath, 'utf-8');
-    const marker = '// === Antigravity';
-    if (content.includes(marker)) {
-      content = content.substring(0, content.indexOf(marker));
+    const markers = ['// === antigravity arabic', '// === Antigravity'];
+    let cutIdx = -1;
+    for (const mk of markers) {
+      const idx = content.indexOf(mk);
+      if (idx >= 0 && (cutIdx < 0 || idx < cutIdx)) cutIdx = idx;
+    }
+    if (cutIdx >= 0) {
+      content = content.substring(0, cutIdx);
     }
     content += '\n' + RUNTIME_INJECTION_CODE;
     fs.writeFileSync(preloadPath, content, 'utf-8');
-    console.log('   📝 Injected Antigravity Arabic (Adam Extension) handler into dist/preload.js');
+    console.log('   📝 Injected antigravity arabic (إضافة آدم) handler into dist/preload.js');
   }
 
   const mainPath = path.join(tempExtract, 'dist', 'main.js');
@@ -5705,7 +5927,7 @@ async function installAsar(target) {
     }
     const anchor = 'const electron_1 = require("electron");';
     if (mContent.includes(anchor)) {
-      mContent = mContent.replace(anchor, anchor + '\n' + buildMenuArabizerBlock());
+      mContent = mContent.replace(anchor, () => anchor + '\n' + buildMenuArabizerBlock());
       fs.writeFileSync(mainPath, mContent, 'utf-8');
       console.log('   📝 Injected native Menu & Context Menu localizer into dist/main.js');
     }
@@ -5740,7 +5962,7 @@ function installIde(target) {
     console.log('   📋 Backing up original main.js → main.orig.js');
     fs.copyFileSync(target.mainJs, target.origJs);
   }
-  console.log('   📝 Writing Antigravity Arabic (Adam Extension) bootstrap...');
+  console.log('   📝 Writing antigravity arabic (إضافة آدم) bootstrap...');
   fs.writeFileSync(target.mainJs, buildBootstrapCode(), 'utf-8');
   console.log('   ✅ Successfully patched Antigravity IDE!');
 }
@@ -5891,7 +6113,7 @@ async function launchAntigravity(targets, extraArgs) {
   } else {
     spawn(exePath, extraArgs || [], { detached: true, stdio: 'ignore', windowsHide: false }).unref();
   }
-  console.log(`🚀 Launched ${desktopTarget.name} with Antigravity Arabic (Adam Extension) active.`);
+  console.log(`🚀 Launched ${desktopTarget.name} with antigravity arabic (إضافة آدم) active.`);
 }
 
 function writeVbsLauncher(vbsPath, cliFlag) {
@@ -5928,7 +6150,7 @@ function createDesktopShortcut(targets) {
     '  $sc.Arguments = "//B //Nologo `"$env:ADAM_VBS`"";',
     '  $sc.WorkingDirectory = $env:ADAM_WORKDIR;',
     '  if ($env:ADAM_ICON) { $sc.IconLocation = "$env:ADAM_ICON,0" };',
-    '  $sc.Description = "Antigravity Arabic — Adam Extension (Auto-Repair Launcher)";',
+    '  $sc.Description = "antigravity arabic — إضافة آدم (Auto-Repair Launcher)";',
     '  $sc.Save();',
     '}'
   ].join(' ');
@@ -5979,7 +6201,7 @@ function configureAutoSync(enable) {
 // ─── Status ──────────────────────────────────────────────────────────
 
 function checkStatus(targets) {
-  console.log('\n📊 antigravity_arabic Status (Adam Extension — إضافة آدم):');
+  console.log('\n📊 antigravity arabic Status (إضافة آدم):');
   console.log('═════════════════════════════════════════════════════════════');
   for (const t of targets) {
     if (t.type === 'asar') {
@@ -6013,20 +6235,20 @@ async function main() {
   const args = process.argv.slice(2);
   const command = args[0] || '--install';
 
-  console.log('\n🌟 antigravity_arabic — Antigravity Arabic (Adam Extension / إضافة آدم)');
+  console.log('\n🌟 antigravity arabic — إضافة آدم (Adam Extension)');
   console.log('   مؤسسة آدم التقنية (Adam Technology Organization)');
   console.log('══════════════════════════════════════════════════════════════════════════════\n');
 
   if (command === '--help' || command === '-h') {
     console.log(`Usage:
-  node install.js                  Install/update Antigravity Arabic (Adam Extension) & apply live
+  node install.js                  Install/update antigravity arabic (إضافة آدم) & apply live
   node install.js --live           Apply live to open Antigravity window only
   node install.js --sync           Re-apply only if an Antigravity update overwrote the patch
   node install.js --launch         Ensure patch is active after updates & launch Antigravity
   node install.js --shortcut       Create Desktop & Start Menu launcher shortcut ("Antigravity (العربية)")
   node install.js --auto-sync      Enable silent Windows logon auto-repair after Antigravity updates
   node install.js --remove-auto-sync  Remove Windows logon auto-repair task
-  node install.js --undo           Uninstall Antigravity Arabic and restore originals
+  node install.js --undo           Uninstall antigravity arabic and restore originals
   node install.js --status         Check patch and backup status
   node install.js --help           Show this help message
 `);
@@ -6034,7 +6256,7 @@ async function main() {
   }
 
   if (command === '--live') {
-    console.log('⚡ Applying live Antigravity Arabic update to running Antigravity window...');
+    console.log('⚡ Applying live antigravity arabic update to running Antigravity window...');
     const ok = await applyLive();
     if (ok) console.log('✅ Live update applied directly to running Antigravity window!');
     else console.log('❌ Could not connect to running window (ensure Antigravity is running).');
@@ -6079,7 +6301,7 @@ async function main() {
     const repaired = await ensureTargetsSynced(targets);
     if (repaired > 0) {
       await applyLive();
-      console.log(`✅ Re-applied Antigravity Arabic (Adam Extension) to ${repaired} updated target(s).`);
+      console.log(`✅ Re-applied antigravity arabic (إضافة آدم) to ${repaired} updated target(s).`);
     } else {
       console.log('✅ All Antigravity targets are already up to date.');
     }
