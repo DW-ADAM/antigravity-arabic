@@ -859,14 +859,19 @@ html:not([data-adam-tr-enabled="false"])[data-adam-per-thought="true"] [data-tes
   font-size: 12.5px;
   line-height: 1.5;
   outline: none;
-  direction: rtl !important;
-  text-align: right !important;
+  direction: ltr;
+  text-align: left;
   unicode-bidi: plaintext;
 }
+.adam-en-textarea[data-adam-dir="rtl"],
 .adam-en-textarea:placeholder-shown {
   direction: rtl !important;
   text-align: right !important;
   unicode-bidi: isolate !important;
+}
+.adam-en-textarea[data-adam-dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
 }
 .adam-en-textarea:focus {
   border-color: var(--primary, #2563eb);
@@ -1016,8 +1021,7 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   text-align: start !important;
 }
 
-/* Synchronized Direction for Lexical Empty Caret & Arrow Keys (KEY_ARROW_LEFT/RIGHT reads computed direction) */
-[data-lexical-editor="true"]:not(.monaco-editor *):not(.xterm *),
+/* Synchronized Direction for Lexical Empty Caret, Per-Paragraph Direction & Arrow Keys */
 [data-lexical-editor="true"][data-adam-dir="rtl"],
 [data-lexical-editor="true"] [data-adam-dir="rtl"] {
   direction: rtl !important;
@@ -1030,9 +1034,10 @@ input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="
   text-align: left !important;
   unicode-bidi: plaintext !important;
 }
-[data-lexical-editor="true"] [data-adam-empty="1"],
-[data-lexical-editor="true"] p:has(> br:only-child),
-[data-lexical-editor="true"] p:empty,
+[data-lexical-editor="true"][data-adam-empty="1"],
+[data-lexical-editor="true"][data-adam-dir="rtl"] [data-adam-empty="1"],
+[data-lexical-editor="true"]:not([data-adam-dir="ltr"]) > p:has(> br:only-child),
+[data-lexical-editor="true"]:not([data-adam-dir="ltr"]) > p:empty,
 [data-testid="agent-input-box"] p.pointer-events-none,
 textarea:not(.monaco-editor *):not(.xterm *):not(.adam-en-preview):placeholder-shown {
   direction: rtl !important;
@@ -1058,6 +1063,25 @@ ul[dir="rtl"], ol[dir="rtl"] {
 }
 .agy-user-bubble [dir="rtl"] {
   text-align: right !important;
+}
+[dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+}
+[dir="ltr"] li {
+  text-align: left !important;
+}
+ul[dir="ltr"], ol[dir="ltr"] {
+  direction: ltr !important;
+  padding-left: 1.5rem !important;
+  padding-right: 0 !important;
+  list-style-position: outside !important;
+}
+[dir="ltr"].text-right, [dir="ltr"] .text-right {
+  text-align: left !important;
+}
+td[dir="ltr"], th[dir="ltr"] {
+  text-align: left;
 }
 
 /* Fix BiDi Run Isolation on streamed inline spans */
@@ -1479,6 +1503,18 @@ const RUNTIME_INJECTION_CODE = `
     return parts.map(p => map[p] || p).join('، ');
   }
 
+  function detectStrongDirection(raw, opts) {
+    let probe = String(raw || '');
+    if (opts && opts.stripLeadingTokens) {
+      probe = probe.replace(/^(?:\\s*(?:\\/[a-zA-Z0-9_-]+|@[^\\s]+))+\\s*/g, '');
+    }
+    const arM = probe.match(ARABIC_RE);
+    const enM = probe.match(/[A-Za-z]/);
+    if (arM && (!enM || arM.index <= enM.index)) return 'rtl';
+    if (enM) return 'ltr';
+    return '';
+  }
+
   function fixBlockElement(el) {
     if (!currentPrefs.rtlEnabled) return;
     if (!el || !el.tagName) return;
@@ -1486,15 +1522,21 @@ const RUNTIME_INJECTION_CODE = `
     if (tag === 'PRE' || tag === 'CODE' || tag === 'STYLE' || tag === 'SCRIPT' || tag === 'SVG') return;
     if (el.isContentEditable || (el.closest && el.closest(SKIP_SELECTOR))) return;
 
-    const hasArabic = ARABIC_RE.test(el.textContent);
+    const dir = detectStrongDirection(el.textContent, { stripLeadingTokens: true });
     const curDir = el.getAttribute('dir');
-    if (hasArabic) {
-      if (curDir !== 'rtl') {
+    if (dir === 'rtl') {
+      if (curDir !== 'rtl' || el.style.direction !== 'rtl') {
         el.setAttribute('dir', 'rtl');
         el.style.direction = 'rtl';
         el.style.textAlign = 'right';
       }
-    } else if (curDir === 'rtl') {
+    } else if (dir === 'ltr') {
+      if (curDir !== 'ltr' || el.style.direction !== 'ltr') {
+        el.setAttribute('dir', 'ltr');
+        el.style.direction = 'ltr';
+        el.style.textAlign = 'left';
+      }
+    } else if (curDir) {
       el.removeAttribute('dir');
       el.style.direction = '';
       el.style.textAlign = '';
@@ -1516,22 +1558,29 @@ const RUNTIME_INJECTION_CODE = `
     if (el.tagName === 'INPUT' && /^(checkbox|radio|range|color|file|hidden|number)$/.test(type)) return;
 
     const val = el.value || '';
-    if (ARABIC_RE.test(val)) {
-      if (el.getAttribute('dir') !== 'rtl') {
-        el.setAttribute('dir', 'rtl');
-        el.style.direction = 'rtl';
-        el.style.textAlign = 'right';
+    if (val.trim().length > 0) {
+      const dir = detectStrongDirection(val, { stripLeadingTokens: false });
+      if (dir === 'rtl') {
+        if (el.getAttribute('dir') !== 'rtl' || el.style.direction !== 'rtl') {
+          el.setAttribute('dir', 'rtl');
+          el.style.direction = 'rtl';
+          el.style.textAlign = 'right';
+        }
+      } else if (dir === 'ltr') {
+        if (el.getAttribute('dir') !== 'ltr' || el.style.direction !== 'ltr') {
+          el.setAttribute('dir', 'ltr');
+          el.style.direction = 'ltr';
+          el.style.textAlign = 'left';
+        }
       }
-    } else if (val.trim().length > 0 && !el.getAttribute('placeholder')) {
-      if (el.getAttribute('dir') !== 'ltr') {
-        el.setAttribute('dir', 'ltr');
-        el.style.direction = 'ltr';
-        el.style.textAlign = 'left';
-      }
-    } else if (!val.trim() && ARABIC_RE.test(el.getAttribute('placeholder') || '')) {
+    } else if (ARABIC_RE.test(el.getAttribute('placeholder') || '')) {
       el.setAttribute('dir', 'rtl');
       el.style.direction = 'rtl';
       el.style.textAlign = 'right';
+    } else if (el.getAttribute('dir') === 'rtl' || el.getAttribute('dir') === 'ltr') {
+      el.removeAttribute('dir');
+      el.style.direction = '';
+      el.style.textAlign = '';
     }
   }
 
@@ -1541,15 +1590,24 @@ const RUNTIME_INJECTION_CODE = `
     const items = list.querySelectorAll(':scope > li');
     if (items.length === 0) return;
     let rtlCount = 0;
+    let ltrCount = 0;
     items.forEach(li => {
-      if (li.getAttribute('dir') === 'rtl' || ARABIC_RE.test(li.textContent)) rtlCount++;
+      const liDir = li.getAttribute('dir') || detectStrongDirection(li.textContent, { stripLeadingTokens: true });
+      if (liDir === 'rtl') rtlCount++;
+      else if (liDir === 'ltr') ltrCount++;
     });
-    const shouldRtl = rtlCount > items.length / 2;
-    const curRtl = list.getAttribute('dir') === 'rtl';
-    if (shouldRtl && !curRtl) {
-      list.setAttribute('dir', 'rtl');
-      list.style.direction = 'rtl';
-    } else if (!shouldRtl && curRtl) {
+    const curDir = list.getAttribute('dir');
+    if (rtlCount > items.length / 2) {
+      if (curDir !== 'rtl') {
+        list.setAttribute('dir', 'rtl');
+        list.style.direction = 'rtl';
+      }
+    } else if (ltrCount > 0) {
+      if (curDir !== 'ltr') {
+        list.setAttribute('dir', 'ltr');
+        list.style.direction = 'ltr';
+      }
+    } else if (curDir) {
       list.removeAttribute('dir');
       list.style.direction = '';
     }
@@ -1558,11 +1616,15 @@ const RUNTIME_INJECTION_CODE = `
   function fixSingleSidebarItem(el) {
     if (!currentPrefs.rtlEnabled) return;
     if (!el || (el.closest && el.closest(BLOCK_TAGS + ', .adam-ext-ui'))) return;
-    const hasArabic = ARABIC_RE.test(el.textContent);
-    if (hasArabic && el.getAttribute('dir') !== 'rtl') {
+    const dir = detectStrongDirection(el.textContent, { stripLeadingTokens: false });
+    if (dir === 'rtl' && el.getAttribute('dir') !== 'rtl') {
       el.setAttribute('dir', 'rtl');
       el.style.direction = 'rtl';
       el.style.textAlign = 'right';
+    } else if (dir !== 'rtl' && el.getAttribute('dir') === 'rtl') {
+      el.removeAttribute('dir');
+      el.style.direction = '';
+      el.style.textAlign = '';
     }
   }
 
@@ -1996,7 +2058,7 @@ const RUNTIME_INJECTION_CODE = `
   function revertRtlLayout() {
     const doc = g.document;
     if (!doc || !doc.body) return;
-    doc.querySelectorAll('[dir="rtl"]').forEach(el => {
+    doc.querySelectorAll('[dir="rtl"], [dir="ltr"]').forEach(el => {
       if (el.closest && el.closest('.adam-ext-ui')) return;
       el.removeAttribute('dir');
       el.style.direction = '';
@@ -2929,7 +2991,7 @@ const RUNTIME_INJECTION_CODE = `
         continue;
       }
 
-      const blocks = Array.from(editor.querySelectorAll(':scope > p, :scope > li, li'));
+      const blocks = Array.from(editor.querySelectorAll('p, li'));
       if (blocks.length === 0) blocks.push(editor);
 
       let editorDir = '';
@@ -2940,27 +3002,15 @@ const RUNTIME_INJECTION_CODE = `
         if (blk.getAttribute('data-adam-empty') !== nextEmptyAttr) {
           blk.setAttribute('data-adam-empty', nextEmptyAttr);
         }
-        // Strip leading /command or @mention chips before testing first strong character
-        const probe = raw.replace(/^(?:\\s*(?:\\/[a-zA-Z0-9_-]+|@[^\\s]+))+\\s*/g, '').trim() || raw.trim();
-        const arM = probe.match(/[\\u0600-\\u06FF\\u0750-\\u077F\\u08A0-\\u08FF\\uFB50-\\uFDFF\\uFE70-\\uFEFF]/);
-        const enM = probe.match(/[A-Za-z]/);
-        let dir = 'rtl';
-        if (arM && (!enM || arM.index <= enM.index)) {
-          dir = 'rtl';
-        } else if (enM) {
-          dir = 'ltr';
-        } else if (editorDir) {
-          dir = editorDir;
-        }
-        if (!isEmpty && !editorDir) editorDir = dir;
+        const detected = detectStrongDirection(raw, { stripLeadingTokens: true });
+        let dir = detected || editorDir || 'rtl';
+        if (!isEmpty && !editorDir && detected) editorDir = detected;
         if (blk.getAttribute('data-adam-dir') !== dir) blk.setAttribute('data-adam-dir', dir);
       }
 
       const resolvedRootDir = editorDir || 'rtl';
-      if (blocks.length > 0 && blocks[0] !== editor) {
-        if (editor.getAttribute('data-adam-dir') !== resolvedRootDir) {
-          editor.setAttribute('data-adam-dir', resolvedRootDir);
-        }
+      if (editor.getAttribute('data-adam-dir') !== resolvedRootDir) {
+        editor.setAttribute('data-adam-dir', resolvedRootDir);
       }
       const rootEmptyAttr = (editor.textContent || '').trim() ? '0' : '1';
       if (editor.getAttribute('data-adam-empty') !== rootEmptyAttr) {
@@ -3146,8 +3196,10 @@ const RUNTIME_INJECTION_CODE = `
         }
       };
 
+      srcEl.setAttribute('data-adam-dir', detectStrongDirection(srcEl.value, { stripLeadingTokens: false }) || 'rtl');
       srcEl.addEventListener('input', () => {
         draftState.src = srcEl.value;
+        srcEl.setAttribute('data-adam-dir', detectStrongDirection(srcEl.value, { stripLeadingTokens: false }) || 'rtl');
         refreshTelemetry();
         if (autoChk.checked) {
           if (debounceTimer) clearTimeout(debounceTimer);
