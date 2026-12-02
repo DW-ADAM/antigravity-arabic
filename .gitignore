@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+*.orig
+*.orig.*
+*.asar.orig
+*.log
+.DS_Store
+Thumbs.db
